@@ -1,0 +1,21 @@
+Package: textprep
+Title: Package for Basic Text Cleaning and Preparation
+Version: 0.0.0.9000
+Authors@R: person("Jeremy", "Fructuoso", email = "jfructuosopereyra@usf.edu", role = c("aut", "cre"))
+Description: Includes basic functions for fast cleaning of raw text strings. 
+    Provides tools for deleting punctuation, digits, and extra whitespace. 
+    Designed for analysts who require little text preparation before analysis.
+License: CC0
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 3.5)
+Imports: 
+    stringr
+Suggests: 
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+Config/testthat/edition: 3
+VignetteBuilder: knitr

@@ -1,0 +1,91 @@
+---
+title: "Final Project: Build and Share Your Own R Package"
+author: '[Jeremy Fructuoso]'
+date: '[11/17/2025]'
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{getting-started}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(textprep)
+```
+
+### The Problem: Messy Data
+
+Raw text data, such as responses from a survey, is often messy and inconsistent. To demonstrate, the `textprep` package includes a sample dataset called `survey_responses`.
+
+Let's load and inspect it:
+
+```{r load_data}
+# Load the built-in dataset
+data("survey_responses")
+
+# Print the data frame to see the messy text
+print(survey_responses)
+
+```
+
+### Using the `textprep` Functions
+
+Now, let's use the functions in our package to clean the `response` column.
+
+#### 1. `remove_punctuation()`
+This function removes all punctuation marks.
+
+```{r punctuation}
+# Get the raw response column
+text <- survey_responses$response
+
+# Apply the function
+remove_punctuation(text)
+```
+
+### remove_digits()
+This function removes all numeric digits (0-9).
+```{r digits}
+remove_digits(text)
+```
+
+### remove_whitespace()
+This function cleans up all extra spacing, newlines, and tabs, "squishing" everything to a single space.
+
+```{r whitespace}
+remove_whitespace(text)
+```
+### Using the fuctions together
+
+For a complete cleaning workflow, you can use these functions together. The easiest way is with a pipe (like `|>` from R or `%>%` from the `magrittr` package).
+
+```{r combined}
+# We can "nest" the functions
+cleaned_text_nested <- remove_whitespace(
+  remove_digits(
+    remove_punctuation(survey_responses$response)
+  )
+)
+
+print("Cleaned text (nested):")
+print(cleaned_text_nested)
+
+# Or, if you have magrittr installed, a pipe is cleaner:
+if (requireNamespace("magrittr", quietly = TRUE)) {
+  library(magrittr)
+  
+  cleaned_text_pipe <- survey_responses$response %>%
+    remove_punctuation() %>%
+    remove_digits() %>%
+    remove_whitespace()
+  
+  print("Cleaned text (piped):")
+  print(cleaned_text_pipe)
+}
